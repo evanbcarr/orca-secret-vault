@@ -1,0 +1,175 @@
+{
+  "manifestVersion": 2,
+  "id": "secret-vault",
+  "name": "Secret Vault",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Agents ask for API keys through a private popup; the key never enters the chat. Per-project keys, allowlists, approve-on-use, expiry and an activity log.",
+  "cover": {
+    "path": "images/cover.jpg",
+    "alt": "Secret Vault: a panel listing masked API keys with green checks, and a private popup asking for a key"
+  },
+  "engines": {
+    "orca": ">=1.4.259"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "commands": [
+      {
+        "id": "open-panel",
+        "title": "Secret Vault: open the panel"
+      },
+      {
+        "id": "selfcheck",
+        "title": "Secret Vault: self-check (writes to plugin log)"
+      },
+      {
+        "id": "install-instructions",
+        "title": "Secret Vault: add the instruction block to every agent the plugin supports"
+      },
+      {
+        "id": "remove-instructions",
+        "title": "Secret Vault: remove the instruction block"
+      },
+      {
+        "id": "register-mcp",
+        "title": "Secret Vault: register the MCP tool with every agent the plugin supports"
+      },
+      {
+        "id": "unregister-mcp",
+        "title": "Secret Vault: remove the MCP tool from every agent the plugin supports"
+      }
+    ],
+    "hooks": [
+      {
+        "event": "agent.tool.before",
+        "onError": "pass"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "vault",
+        "text": "🔑 Keys",
+        "tooltip": "Open Secret Vault",
+        "command": "open-panel"
+      }
+    ],
+    "settings": [
+      {
+        "key": "copyButton",
+        "title": "Copy button copies",
+        "description": "What the copy button next to a key in the panel puts on the clipboard: the key's name, or the key itself. A copied key is cleared from the clipboard after 30 seconds if nothing else was copied since.",
+        "type": "string",
+        "enum": [
+          "name",
+          "value"
+        ],
+        "enumLabels": [
+          "The key name",
+          "The key itself"
+        ],
+        "default": "name"
+      },
+      {
+        "key": "hardenedMasking",
+        "title": "Mask encoded copies of keys",
+        "description": "Also hides a key's reversed, base64, hex, URL-encoded and spaced-out forms in command output. Turn off only if it hides ordinary text by mistake.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "defaultAudit",
+        "title": "Record an activity log for new keys",
+        "description": "The default for every project. A project or a single key can override it.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "defaultApproval",
+        "title": "Approve on use, by default",
+        "description": "Ask before an agent uses a key. The default for every project; a project or a single key can override it.",
+        "type": "string",
+        "enum": [
+          "off",
+          "every",
+          "session",
+          "hour"
+        ],
+        "enumLabels": [
+          "Off",
+          "Every use",
+          "Once per session",
+          "For 1 hour"
+        ],
+        "default": "off"
+      },
+      {
+        "key": "defaultRotateDays",
+        "title": "Remind to rotate after (days)",
+        "description": "0 turns the reminder off. A project can override it.",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 3650,
+        "default": 90
+      },
+      {
+        "key": "guardSaveToVault",
+        "title": "Offer to save a key caught in chat",
+        "description": "When a message with a recognized key is held back, a dialog offers to save the key to the vault so you can refer to it by name. Nothing is saved without your confirmation.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "agentSaveKeys",
+        "title": "Let agents save a key they already have",
+        "description": "An agent can offer to put a key it already has into the vault, or name a file that holds one (best, since the key then never passes through the agent). Nothing is saved without your confirmation in a dialog. A key given directly was already in the conversation, so consider rotating it.",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "agentDeleteKeys",
+        "title": "Let agents ask to delete a key",
+        "description": "An agent can ask to delete a saved key, for example one that was exposed or is no longer needed. Nothing is deleted without your confirmation in a dialog; pressing Return does nothing there, Escape cancels, and deleting takes a deliberate click. A deleted key cannot be recovered.",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "panels": [
+      {
+        "id": "vault",
+        "title": "Secret Vault",
+        "icon": "database",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "events": [
+      {
+        "on": "workspace.changed"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "secrets:own"
+    },
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "notifications:show"
+    }
+  ],
+  "repository": "https://github.com/evanbcarr/orca-secret-vault",
+  "author": {
+    "name": "Evan Carr"
+  }
+}

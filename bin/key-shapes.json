@@ -1,0 +1,192 @@
+[
+  {
+    "id": "anthropic-admin",
+    "source": "sk-ant-admin01-[A-Za-z0-9_-]{93}AA",
+    "flags": ""
+  },
+  {
+    "id": "anthropic-api",
+    "source": "sk-ant-api03-[A-Za-z0-9_-]{93}AA",
+    "flags": ""
+  },
+  {
+    "id": "anthropic-usr",
+    "source": "sk-ant-usr-[A-Za-z0-9_-]{60,}",
+    "flags": ""
+  },
+  {
+    "id": "openai-admin",
+    "source": "sk-admin-[A-Za-z0-9_-]{40,}",
+    "flags": ""
+  },
+  {
+    "id": "openai-project",
+    "source": "sk-(?:proj|svcacct)-[A-Za-z0-9_-]{40,}",
+    "flags": ""
+  },
+  {
+    "id": "openai-legacy",
+    "source": "sk-[A-Za-z0-9]{20}T3BlbkFJ[A-Za-z0-9]{20}",
+    "flags": ""
+  },
+  {
+    "id": "openrouter",
+    "source": "sk-or-v1-[a-f0-9]{64}",
+    "flags": ""
+  },
+  {
+    "id": "xai",
+    "source": "xai-[A-Za-z0-9]{40,}",
+    "flags": ""
+  },
+  {
+    "id": "groq",
+    "source": "gsk_[A-Za-z0-9]{40,}",
+    "flags": ""
+  },
+  {
+    "id": "perplexity",
+    "source": "pplx-[A-Za-z0-9]{48}",
+    "flags": ""
+  },
+  {
+    "id": "huggingface",
+    "source": "hf_[A-Za-z]{34}",
+    "flags": ""
+  },
+  {
+    "id": "huggingface-org",
+    "source": "api_org_[A-Za-z]{34}",
+    "flags": ""
+  },
+  {
+    "id": "github-pat",
+    "source": "ghp_[0-9a-zA-Z]{36}",
+    "flags": ""
+  },
+  {
+    "id": "github-oauth",
+    "source": "gho_[0-9a-zA-Z]{36}",
+    "flags": ""
+  },
+  {
+    "id": "github-app",
+    "source": "gh[us]_[0-9a-zA-Z]{36}",
+    "flags": ""
+  },
+  {
+    "id": "github-refresh",
+    "source": "ghr_[0-9a-zA-Z]{36}",
+    "flags": ""
+  },
+  {
+    "id": "github-fine-grained",
+    "source": "github_pat_\\w{82}",
+    "flags": ""
+  },
+  {
+    "id": "gitlab-pat",
+    "source": "glpat-[A-Za-z0-9_-]{20,}",
+    "flags": ""
+  },
+  {
+    "id": "aws-access-key-id",
+    "source": "(?:A3T[A-Z0-9]|AKIA|ASIA|ABIA|ACCA)[A-Z2-7]{16}",
+    "flags": ""
+  },
+  {
+    "id": "google-api",
+    "source": "AIza[\\w-]{35}",
+    "flags": ""
+  },
+  {
+    "id": "stripe",
+    "source": "(?:sk|rk)_(?:test|live|prod)_[a-zA-Z0-9]{10,99}",
+    "flags": ""
+  },
+  {
+    "id": "slack-bot",
+    "source": "xoxb-[0-9]{10,13}-[0-9]{10,13}[a-zA-Z0-9-]*",
+    "flags": ""
+  },
+  {
+    "id": "slack-user",
+    "source": "xox[pe](?:-[0-9]{10,13}){3}-[a-zA-Z0-9-]{28,34}",
+    "flags": ""
+  },
+  {
+    "id": "slack-app",
+    "source": "xapp-\\d-[A-Z0-9]+-\\d+-[a-z0-9]+",
+    "flags": "i"
+  },
+  {
+    "id": "npm",
+    "source": "npm_[a-z0-9]{36}",
+    "flags": "i"
+  },
+  {
+    "id": "sendgrid",
+    "source": "SG\\.[a-zA-Z0-9=_\\-.]{66}",
+    "flags": ""
+  },
+  {
+    "id": "twilio",
+    "source": "SK[0-9a-fA-F]{32}",
+    "flags": ""
+  },
+  {
+    "id": "digitalocean",
+    "source": "do[pro]_v1_[a-f0-9]{64}",
+    "flags": ""
+  },
+  {
+    "id": "linear",
+    "source": "lin_api_[a-zA-Z0-9]{40}",
+    "flags": ""
+  },
+  {
+    "id": "shopify",
+    "source": "shp(?:at|ca|pa|ss)_[a-fA-F0-9]{32}",
+    "flags": ""
+  },
+  {
+    "id": "notion",
+    "source": "ntn_[0-9]{11}[A-Za-z0-9]{35}",
+    "flags": ""
+  },
+  {
+    "id": "pypi",
+    "source": "pypi-AgEIcHlwaS5vcmc[\\w-]{50,1000}",
+    "flags": ""
+  },
+  {
+    "id": "postman",
+    "source": "PMAK-[a-fA-F0-9]{24}-[a-fA-F0-9]{34}",
+    "flags": ""
+  },
+  {
+    "id": "heroku",
+    "source": "HRKU-AA[0-9a-zA-Z_-]{58}",
+    "flags": ""
+  },
+  {
+    "id": "planetscale",
+    "source": "pscale_(?:tkn|pw|oauth)_[\\w=.-]{32,64}",
+    "flags": ""
+  },
+  {
+    "id": "sentry-user",
+    "source": "sntryu_[a-f0-9]{64}",
+    "flags": ""
+  },
+  {
+    "id": "databricks",
+    "source": "dapi[a-f0-9]{32}(?:-\\d)?",
+    "flags": ""
+  },
+  {
+    "id": "google-oauth-secret",
+    "source": "GOCSPX-[A-Za-z0-9_-]{20,}",
+    "flags": ""
+  }
+]
